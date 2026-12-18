@@ -1,44 +1,132 @@
-# Home Appliances Store
+# Home Appliances Store Management System
 
-## Run on Windows
+### Struts 2, Spring MVC & MyBatis Implementation
 
-1. Install JDK 17 or a compatible Java 17 distribution.
-2. Install and configure MariaDB.
-3. Configure the database connection settings according to your local MariaDB installation.
-4. Build the application using Maven 3.9 or a compatible version.
-5. Deploy the generated WAR file to a compatible Apache Tomcat server.
-6. Open the application in your browser using the configured local server address.
+A Java-based e-commerce web application designed for managing an online home appliances store. This project is the second implementation of the Home Appliances Store Management System, featuring the same user interface, design, styling, and core functionality as the original version, but developed using a different set of Java frameworks and database technologies.
 
-**Note:** The `_redist/` directory containing bundled runtime distributions is excluded from this repository. Java, MariaDB, Maven, and Tomcat must be installed separately.
+## Overview
 
+The application provides an online shopping platform where customers can browse home appliances, view product details, manage shopping carts, and place orders. It also includes administrative functionality for managing products, customer accounts, and store operations.
 
-## Files and data
+This implementation demonstrates the use of multiple Java web frameworks and database technologies to develop a complete web-based e-commerce application.
 
-| Location | Contents |
-|---|---|
-| `dist/home-appliances-store.war` | Ready-to-run application |
-| `database/schema.sql` | Fresh-install schema, 15 catalog products, sample messages, and both demo accounts |
-| `%LOCALAPPDATA%\HomeAppliancesStore` | Per-Windows-user runtime, database, uploaded profile pictures, local connection settings, and logs |
+## Technologies Used
 
-After stopping the store, back up the entire per-user runtime folder to retain its data and local credentials. The packaged project distributes the demo database seed. A fresh installation creates its own database credentials.
+- **Java 17** – Core application programming language
+- **Struts 2** – Web application framework
+- **Spring MVC** – Model-View-Controller architecture and request handling
+- **MyBatis** – SQL mapping and database persistence
+- **MariaDB** – Relational database management system
+- **JSP** – Dynamic web page rendering
+- **HTML5 & CSS3** – Frontend structure and styling
+- **JavaScript** – Client-side functionality and interactions
+- **XML** – Application and framework configuration
+- **Apache Maven** – Dependency management and build automation
+- **Apache Tomcat** – Web application server
 
-## Project structure
+## Key Features
 
-The Struts 2 front controller handles storefront pages, cart operations, order submission, and administration. Public JSP addresses and form URLs are configured in `WEB-INF/web.xml` and `src/main/resources/struts.xml`. JSP templates, images, styles, and browser scripts are in `src/main/webapp`.
+- **User Authentication:** Customer registration and login functionality.
+- **Product Catalogue:** Browse home appliances and view product details.
+- **Shopping Cart:** Add, remove, and manage selected products.
+- **Checkout:** Submit orders through the checkout process.
+- **Order Management:** Process and manage customer orders.
+- **User Management:** Manage customer accounts and profile information.
+- **Product Management:** Administrative controls for managing store products.
+- **Admin Dashboard:** Centralized administrative functionality.
+- **Database Integration:** MariaDB integration using MyBatis for database operations.
 
-Spring creates and injects the account and checkout services. Its MVC dispatcher handles account requests and the JSON endpoints under `/api/`. Spring manages checkout as a single database transaction. The MyBatis interface is `com.appliances.data.StoreMapper` and its SQL is in `src/main/resources/com/appliances/data/StoreMapper.xml`.
+## Application Architecture
 
-## Rebuild after source changes
+The application combines multiple Java frameworks:
 
-The regular launcher uses the supplied WAR. To rebuild, use JDK 17 and Maven 3.9. The following PowerShell commands run from the project folder after a first launch. Maven downloads build dependencies on the first rebuild.
+- **Struts 2** handles storefront pages, shopping cart operations, order submission, and administrative functionality.
+- **Spring MVC** manages account-related requests and REST-style JSON endpoints.
+- **Spring Dependency Injection** manages application services and their dependencies.
+- **MyBatis** maps Java interfaces to SQL statements for database operations.
+- **MariaDB** stores application data, including products, users, orders, and other records.
 
-```powershell
-$runtime = Join-Path $env:LOCALAPPDATA 'HomeAppliancesStore'
-$env:JAVA_HOME = Join-Path $runtime 'jdk-17.0.21.1+2'
-tar.exe -xf '_redist/apache-maven-3.9.11.zip' -C $runtime
-& (Join-Path $runtime 'apache-maven-3.9.11/bin/mvn.cmd') clean package
-if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
-& '.\Stop Store.cmd'
-Copy-Item -LiteralPath 'target/home-appliances-store.war' -Destination 'dist/home-appliances-store.war' -Force
-& '.\Start Store.cmd'
+Spring also manages checkout operations within a database transaction.
+
+## Project Structure
+
+```text
+Home-Appliances-Store-Management-System-Spring/
+│
+├── database/
+│   └── schema.sql
+│
+├── dist/
+│   └── home-appliances-store.war
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       ├── resources/
+│       └── webapp/
+│
+├── pom.xml
+├── Start Store.cmd
+├── Stop Store.cmd
+├── Store.ps1
+└── README.md
 ```
+
+## Getting Started
+
+### Prerequisites
+
+- JDK 17 or compatible Java 17 distribution
+- Apache Maven 3.9 or compatible version
+- MariaDB
+- Apache Tomcat compatible with the application
+
+### Installation and Setup
+
+1. Clone this repository.
+2. Install the required Java development environment and application server.
+3. Install and configure MariaDB.
+4. Create and configure the application database using the provided `database/schema.sql` script.
+5. Configure the database connection settings according to your local MariaDB installation.
+6. Open the project in IntelliJ IDEA or another compatible Java IDE.
+7. Import the project as a Maven project and resolve dependencies.
+8. Build the application using Maven:
+
+   ```bash
+   mvn clean package
+   ```
+
+9. Deploy the generated WAR file to your configured Tomcat server.
+10. Start the server and access the application through your browser.
+
+**Note:** The `_redist/` directory containing bundled Java, MariaDB, Tomcat, and Maven distributions is excluded from this repository. These dependencies must be installed separately.
+
+## Original vs. Second Implementation
+
+This project is the second implementation of the Home Appliances Store Management System. Both versions share the same user interface, design, styling, and core application functionality. The primary difference is their underlying technology stack.
+
+| Original Implementation | Second Implementation |
+|---|---|
+| Java Servlets | Struts 2 |
+| JSP | JSP |
+| JDBC | MyBatis |
+| MySQL | MariaDB |
+
+The second implementation additionally uses Spring MVC and Spring Dependency Injection.
+
+## Learning Objectives
+
+This project provided practical experience in:
+
+- Developing Java-based web applications.
+- Implementing MVC architecture using different frameworks.
+- Integrating Struts 2 and Spring MVC.
+- Performing database operations using MyBatis.
+- Working with MariaDB and relational database design.
+- Managing application dependencies using Maven.
+- Building and deploying Java web applications.
+
+## Project Purpose
+
+Developed as an academic Computer Science project to explore Java enterprise web development, framework integration, database connectivity, and the implementation of the same application using alternative technology stacks.
+

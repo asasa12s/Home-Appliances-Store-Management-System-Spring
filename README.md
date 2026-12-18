@@ -17,7 +17,6 @@
 | Location | Contents |
 |---|---|
 | `dist/home-appliances-store.war` | Ready-to-run application |
-| `_redist/` | Windows x64 OpenJDK 17, MariaDB 11.4, Tomcat 10.1, Maven 3.9, and archive checksums. Tomcat 9 is also included for the original project. |
 | `database/schema.sql` | Fresh-install schema, 15 catalog products, sample messages, and both demo accounts |
 | `%LOCALAPPDATA%\HomeAppliancesStore` | Per-Windows-user runtime, database, uploaded profile pictures, local connection settings, and logs |
 

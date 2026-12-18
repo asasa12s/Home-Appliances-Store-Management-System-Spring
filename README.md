@@ -2,14 +2,15 @@
 
 ## Run on Windows
 
-1. Copy the entire **Home Appliances Store** folder to a Windows 10 or 11 x64 PC. Keep `_redist`, `database`, and `dist` alongside the launchers.
-2. Double-click **Start Store.cmd**. On first launch it extracts the bundled Java, Tomcat, and MariaDB distributions, creates the store database, and opens [the storefront](http://localhost:8081/home-appliances-store/).
-3. Sign in with a customer or administrator account from **Login Details.txt**. Checkout creates a local test order. Use sample card details in the checkout form.
-4. Double-click **Stop Store.cmd** to stop the web server and database. Start Store reuses the saved data on the next launch.
+1. Install JDK 17 or a compatible Java 17 distribution.
+2. Install and configure MariaDB.
+3. Configure the database connection settings according to your local MariaDB installation.
+4. Build the application using Maven 3.9 or a compatible version.
+5. Deploy the generated WAR file to a compatible Apache Tomcat server.
+6. Open the application in your browser using the configured local server address.
 
-The app binds to this computer's loopback interface. Tomcat uses port **8081**, MariaDB uses **3307**, and Tomcat uses **8006** for shutdown. The launcher reports conflicts if another application occupies one of these ports.
+**Note:** The `_redist/` directory containing bundled runtime distributions is excluded from this repository. Java, MariaDB, Maven, and Tomcat must be installed separately.
 
-If Windows reports a missing Visual C++ runtime DLL, run the bundled Microsoft installer `_redist/VC_redist.x64.exe`, then launch the store again. The packaged WAR includes the Java libraries. The existing storefront loads jQuery, fonts, icons, and some images from external providers, so use an internet connection for the full browser experience.
 
 ## Files and data
 

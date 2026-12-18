@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.appliances.data.StoreMapper">
+  <select id="countProducts" resultType="java.util.LinkedHashMap">
+    SELECT COUNT(*) AS value FROM products
+  </select>
+  <select id="countOrders" resultType="java.util.LinkedHashMap">
+    SELECT COUNT(*) AS value FROM orders
+  </select>
+  <select id="countUsers" resultType="java.util.LinkedHashMap">
+    SELECT COUNT(*) AS value FROM users
+  </select>
+  <select id="ordersByDate" resultType="java.util.LinkedHashMap">
+    SELECT o.*, u.username FROM orders o JOIN users u ON o.user_id = u.id ORDER BY o.order_date DESC
+  </select>
+  <insert id="addProduct">
+    INSERT INTO products (name, description, price, category, stock_quantity, image_url) VALUES (#{name}, #{description}, #{price}, #{category}, #{stock}, #{image})
+  </insert>
+  <update id="editProduct">
+    UPDATE products SET name=#{name}, description=#{description}, price=#{price}, category=#{category}, stock_quantity=#{stock}, image_url=#{image} WHERE id=#{id}
+  </update>
+  <delete id="deleteProduct">
+    DELETE FROM products WHERE id=#{id}
+  </delete>
+  <select id="product" resultType="java.util.LinkedHashMap">
+    SELECT * FROM products WHERE id=#{id}
+  </select>
+  <update id="changeOrderStatus">
+    UPDATE orders SET status=#{status} WHERE id=#{id}
+  </update>
+  <select id="orderWithCustomer" resultType="java.util.LinkedHashMap">
+    SELECT o.*, u.username, u.email, u.full_name FROM orders o JOIN users u ON o.user_id = u.id WHERE o.id = #{id}
+  </select>
+  <select id="orderItemsWithImages" resultType="java.util.LinkedHashMap">
+    SELECT oi.*, p.name, p.image_url FROM order_items oi JOIN products p ON oi.product_id = p.id WHERE oi.order_id = #{orderId}
+  </select>
+  <select id="user" resultType="java.util.LinkedHashMap">
+    SELECT * FROM users WHERE id = #{id}
+  </select>
+  <select id="userOrderCount" resultType="java.util.LinkedHashMap">
+    SELECT COUNT(*) AS value FROM orders WHERE user_id = #{userId}
+  </select>
+  <delete id="deleteUser">
+    DELETE FROM users WHERE id=#{id}
+  </delete>
+  <update id="editUser">
+    UPDATE users SET username=#{username}, email=#{email}, full_name=#{fullName}, role=#{role}, phone=#{phone}, address=#{address} WHERE id=#{id}
+  </update>
+  <select id="messages" resultType="java.util.LinkedHashMap">
+    SELECT id, name, email, subject, message, IF(is_read,'read','unread') AS status, created_at FROM contact_messages ORDER BY created_at DESC
+  </select>
+  <update id="markMessageRead">
+    UPDATE contact_messages SET is_read = TRUE WHERE id = #{id}
+  </update>
+  <insert id="addMessage">
+    INSERT INTO contact_messages (name, email, subject, message) VALUES (#{name}, #{email}, #{subject}, #{message})
+  </insert>
+  <select id="ordersById" resultType="java.util.LinkedHashMap">
+    SELECT o.*, u.username FROM orders o JOIN users u ON o.user_id = u.id ORDER BY o.id DESC
+  </select>
+  <update id="updateStatus">
+    UPDATE orders SET status = #{status} WHERE id = #{id}
+  </update>
+  <select id="productPrice" resultType="java.util.LinkedHashMap">
+    SELECT price FROM products WHERE id = #{id}
+  </select>
+  <select id="productSummaries" resultType="java.util.LinkedHashMap">
+    SELECT id, name, description, price, category, image_url FROM products ORDER BY name
+  </select>
+  <select id="userDirectory" resultType="java.util.LinkedHashMap">
+    SELECT id, username, email, full_name, role, phone, address, created_at FROM users ORDER BY id DESC
+  </select>
+  <select id="duplicateAccount" resultType="java.util.LinkedHashMap">
+    SELECT COUNT(*) AS value FROM users WHERE username = #{username} OR email = #{email}
+  </select>
+  <insert id="createAccount">
+    INSERT INTO users (username, email, password, full_name) VALUES (#{username}, #{email}, #{password}, #{fullName})
+  </insert>
+  <update id="updateProfile">
+    UPDATE users SET full_name=#{fullName}, email=#{email}, phone=#{phone}, address=#{address} WHERE id=#{id}
+  </update>
+  <select id="profilePicture" resultType="java.util.LinkedHashMap">
+    SELECT id, profile_picture FROM users WHERE id = #{id}
+  </select>
+  <update id="updatePicture">
+    UPDATE users SET profile_picture = #{image} WHERE id = #{id}
+  </update>
+  <select id="deliveredRevenue" resultType="java.util.LinkedHashMap">
+    SELECT COALESCE(SUM(total_amount), 0) AS value FROM orders WHERE status='delivered'
+  </select>
+  <select id="recentTenOrders" resultType="java.util.LinkedHashMap">
+    SELECT o.*, u.username FROM orders o JOIN users u ON o.user_id = u.id ORDER BY o.order_date DESC LIMIT 10
+  </select>
+  <select id="newestProducts" resultType="java.util.LinkedHashMap">
+    SELECT * FROM products ORDER BY created_at DESC
+  </select>
+  <select id="productById" resultType="java.util.LinkedHashMap">
+    SELECT * FROM products WHERE id = #{id}
+  </select>
+  <select id="newestUsers" resultType="java.util.LinkedHashMap">
+    SELECT id, username, email, full_name, role, phone, address, created_at FROM users ORDER BY created_at DESC
+  </select>
+  <select id="storedCart" resultType="java.util.LinkedHashMap">
+    SELECT c.*, p.name, p.price FROM cart c JOIN products p ON c.product_id = p.id WHERE c.user_id = #{userId}
+  </select>
+  <select id="randomProducts" resultType="java.util.LinkedHashMap">
+    SELECT * FROM products ORDER BY RAND() LIMIT 6
+  </select>
+  <select id="featuredProducts" resultType="java.util.LinkedHashMap">
+    SELECT * FROM products WHERE id IN (1, 2, 13, 14) ORDER BY FIELD(id, 1, 2, 13, 14)
+  </select>
+  <select id="categoriesWithCount" resultType="java.util.LinkedHashMap">
+    SELECT category, COUNT(*) as count FROM products GROUP BY category
+  </select>
+  <select id="orderItems" resultType="java.util.LinkedHashMap">
+    SELECT oi.*, p.name FROM order_items oi JOIN products p ON oi.product_id = p.id WHERE oi.order_id = #{orderId}
+  </select>
+  <select id="customerOrder" resultType="java.util.LinkedHashMap">
+    SELECT * FROM orders WHERE id = #{id} AND user_id = #{userId}
+  </select>
+  <select id="customerOrders" resultType="java.util.LinkedHashMap">
+    SELECT * FROM orders WHERE user_id = #{userId} ORDER BY order_date DESC
+  </select>
+  <select id="productsInCategory" resultType="java.util.LinkedHashMap">
+    SELECT * FROM products WHERE category = #{category} ORDER BY name
+  </select>
+  <select id="productsByCategory" resultType="java.util.LinkedHashMap">
+    SELECT * FROM products ORDER BY category, name
+  </select>
+  <select id="categoryNames" resultType="java.util.LinkedHashMap">
+    SELECT DISTINCT category FROM products ORDER BY category
+  </select>
+  <select id="catalogCount" resultType="java.util.LinkedHashMap">
+    SELECT COUNT(*) as count FROM products
+  </select>
+  <select id="catalog" resultType="java.util.LinkedHashMap">
+    SELECT * FROM products ORDER BY name
+  </select>
+  <select id="profileOrderCount" resultType="java.util.LinkedHashMap">
+    SELECT COUNT(*) as order_count FROM orders WHERE user_id = #{userId}
+  </select>
+  <select id="profileFields" resultType="java.util.LinkedHashMap">
+    SELECT id, phone, address, profile_picture FROM users WHERE id = #{id}
+  </select>
+  <select id="debugLogin" resultType="java.util.LinkedHashMap">
+    SELECT * FROM users WHERE (username = #{username} OR email = #{email}) AND password = #{password}
+  </select>
+  <select id="categoryCount" resultType="java.util.LinkedHashMap">
+    SELECT COUNT(*) AS count FROM products WHERE category = #{category}
+  </select>
+  <select id="loginAccounts" resultType="java.util.LinkedHashMap">
+    SELECT id, username, email, password, full_name, role, created_at, phone, address, profile_picture
+    FROM users WHERE username = #{login} OR email = #{login}
+  </select>
+  <select id="passwordById" resultType="string">SELECT password FROM users WHERE id = #{id}</select>
+  <update id="replacePassword">
+    UPDATE users SET password = #{replacement} WHERE id = #{id} AND BINARY password = #{previous}
+  </update>
+  <insert id="insertOrder" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO orders (user_id, total_amount, shipping_name, shipping_address, shipping_city, shipping_zip, shipping_phone, status)
+    VALUES (#{userId}, #{total}, #{name}, #{address}, #{city}, #{zip}, #{phone}, 'Processing')
+  </insert>
+  <insert id="insertItem">
+    INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (#{orderId}, #{productId}, #{quantity}, #{price})
+  </insert>
+</mapper>

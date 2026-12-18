@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 6.0//EN" "https://struts.apache.org/dtds/struts-6.0.dtd">
+<struts>
+  <constant name="struts.objectFactory" value="spring"/>
+  <constant name="struts.mapper.class" value="com.appliances.web.StoreActionMapper"/>
+  <constant name="struts.action.extension" value="action,,"/>
+  <constant name="struts.enable.DynamicMethodInvocation" value="false"/>
+  <package name="storefront" namespace="/" extends="struts-default">
+    <default-interceptor-ref name="exception"/>
+    <action name="index" class="pageAction"><result>/index.jsp</result></action>
+    <action name="products" class="pageAction"><result>/products.jsp</result></action>
+    <action name="about" class="pageAction"><result>/about.jsp</result></action>
+    <action name="contact" class="pageAction"><result>/contact.jsp</result></action>
+    <action name="orders" class="pageAction"><result>/orders.jsp</result></action>
+    <action name="login" class="pageAction"><result>/login.jsp</result></action>
+    <action name="register" class="pageAction"><result>/register.jsp</result></action>
+    <action name="product-details" class="pageAction"><result>/product-details.jsp</result></action>
+    <action name="checkout" class="pageAction"><result>/checkout.jsp</result></action>
+    <action name="cart" class="cartAction"/>
+    <action name="order" class="orderAction"/>
+    <action name="admin" class="adminAction"/>
+    <action name="about-view" class="pageAction"><result>/about.jsp</result></action>
+    <action name="admin-view" class="pageAction"><result>/admin.jsp</result></action>
+    <action name="cart-enhanced-view" class="pageAction"><result>/cart-enhanced.jsp</result></action>
+    <action name="cart-new-view" class="pageAction"><result>/cart-new.jsp</result></action>
+    <action name="cart-view" class="pageAction"><result>/cart.jsp</result></action>
+    <action name="checkout-new-view" class="pageAction"><result>/checkout-new.jsp</result></action>
+    <action name="checkout-view" class="pageAction"><result>/checkout.jsp</result></action>
+    <action name="clean-login-view" class="pageAction"><result>/clean-login.jsp</result></action>
+    <action name="contact-view" class="pageAction"><result>/contact.jsp</result></action>
+    <action name="debug-login-view" class="pageAction"><result>/debug-login.jsp</result></action>
+    <action name="index-fixed-view" class="pageAction"><result>/index-fixed.jsp</result></action>
+    <action name="index-view" class="pageAction"><result>/index.jsp</result></action>
+    <action name="login-view" class="pageAction"><result>/login.jsp</result></action>
+    <action name="new-login-view" class="pageAction"><result>/new-login.jsp</result></action>
+    <action name="order-confirmation-view" class="pageAction"><result>/order-confirmation.jsp</result></action>
+    <action name="order-details-view" class="pageAction"><result>/order-details.jsp</result></action>
+    <action name="orders-view" class="pageAction"><result>/orders.jsp</result></action>
+    <action name="product-details-simple-view" class="pageAction"><result>/product-details-simple.jsp</result></action>
+    <action name="product-details-view" class="pageAction"><result>/product-details.jsp</result></action>
+    <action name="products-fixed-view" class="pageAction"><result>/products-fixed.jsp</result></action>
+    <action name="products-view" class="pageAction"><result>/products.jsp</result></action>
+    <action name="Profile-view" class="pageAction"><result>/Profile.jsp</result></action>
+    <action name="register-view" class="pageAction"><result>/register.jsp</result></action>
+    <action name="simple-login-view" class="pageAction"><result>/simple-login.jsp</result></action>
+    <action name="status-view" class="pageAction"><result>/status.jsp</result></action>
+    <action name="styled-login-view" class="pageAction"><result>/styled-login.jsp</result></action>
+    <action name="test-login-debug-view" class="pageAction"><result>/test-login-debug.jsp</result></action>
+    <action name="test-login-view" class="pageAction"><result>/test-login.jsp</result></action>
+  </package>
+</struts>

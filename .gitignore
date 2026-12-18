@@ -1,0 +1,5 @@
+_redist/
+target/
+.idea/
+*.iml
+Login Details.txt
